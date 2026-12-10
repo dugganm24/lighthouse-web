@@ -11,7 +11,7 @@ interface Props {
   description?: string;
 }
 const { business, nav, area } = site;
-const { title, description = `${business.owner} is a local builder who buys 1 to 3 family homes across ${area.main}, in any condition.` } = Astro.props;
+const { title, description = `${business.owner} is a local builder who buys 1 to 4 family homes across ${area.main}, in any condition.` } = Astro.props;
 const fullTitle = title ? `${title} | ${business.name}` : `${business.name} | A local builder who buys houses`;
 ---
 
@@ -52,7 +52,7 @@ const fullTitle = title ? `${title} | ${business.name}` : `${business.name} | A 
         <div>
           <Logo light />
           <p class="footer-blurb">
-            {business.owner} is a local builder with more than 30 years in residential construction, buying 1 to 3 family homes across {area.main}.
+            {business.owner} is a local builder with more than 30 years in residential construction, buying 1 to 4 family homes across {area.main}.
           </p>
         </div>
         <div>

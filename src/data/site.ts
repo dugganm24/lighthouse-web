@@ -51,13 +51,13 @@ export const site = {
   hero: {
     eyebrow: "A local builder who buys houses",
     heading: "Selling a house that needs work? Talk to a builder.",
-    body: "I'm Chris Duggan. I've spent more than 30 years in residential construction, and I buy 1 to 3 family homes around Massachusetts in any condition. You don't have to fix anything or clean it out. And if selling isn't the right move for you, I'll tell you that too.",
+    body: "I'm Chris Duggan. I've spent more than 30 years in residential construction, and I buy 1 to 4 family homes around Massachusetts in any condition. You don't have to fix anything or clean it out. And if selling isn't the right move for you, I'll tell you that too.",
     points: ["Any condition, as-is", "No commissions or agent fees", "A real estate attorney handles closing"],
   },
 
   stats: [
     { value: "30+", label: "Years in residential construction" },
-    { value: "1 to 3", label: "Family homes, any condition" },
+    { value: "1 to 4", label: "Family homes, any condition" },
     { value: "$0", label: "Commissions or agent fees" },
     { value: "1", label: "Person to deal with, start to finish" },
   ],
@@ -118,7 +118,7 @@ export const site = {
 
   dealSenders: {
     heading: "Agents and investors",
-    body: "Have a 1 to 3 family property in Massachusetts that needs work? Send it over. We look at everything and we'll tell you quickly either way.",
+    body: "Have a 1 to 4 family property in Massachusetts that needs work? Send it over. We look at everything and we'll tell you quickly either way.",
   },
 
   about: {
