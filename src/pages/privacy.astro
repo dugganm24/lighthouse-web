@@ -1,0 +1,20 @@
+---
+import Base from "../layouts/Base.astro";
+import { site } from "../data/site";
+const { business } = site;
+---
+
+<Base title="Privacy Policy">
+  <section class="section"><div class="container narrow">
+    <h1>Privacy Policy</h1>
+    <p class="muted">TODO placeholder text, have this reviewed before launch.</p>
+    <p>
+      {business.name} collects the information you submit through our forms (name, phone, email, property details) only to
+      respond to your inquiry and evaluate your property. We do not sell your information to third parties.
+    </p>
+    <p>
+      Form submissions are delivered to us by email through a third-party form service. If you'd like your information
+      deleted, contact us at {business.email}.
+    </p>
+  </div></section>
+</Base>

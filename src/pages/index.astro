@@ -1,0 +1,197 @@
+---
+import Base from "../layouts/Base.astro";
+import LeadForm from "../components/LeadForm.astro";
+import Photo from "../components/Photo.astro";
+import { site, tel } from "../data/site";
+const { business, photos, area, hero, stats, steps, construction, projects, testimonials, faqs, dealSenders } = site;
+const heroBg = photos.hero.src ? `--hero-img: url('${photos.hero.src}')` : undefined;
+---
+
+<Base>
+  <!-- HERO -->
+  <section class:list={["hero", { "has-img": photos.hero.src }]} style={heroBg}>
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow eyebrow-light">{hero.eyebrow}</p>
+        <h1>{hero.heading}</h1>
+        <p class="hero-body">{hero.body}</p>
+        <ul class="checks">
+          {
+            hero.points.map((p) => (
+              <li>
+                <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="m5 10.5 3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                {p}
+              </li>
+            ))
+          }
+        </ul>
+        <a href={tel} class="hero-phone">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor" /></svg>
+          <span><small>Prefer to talk?</small>{business.phone}</span>
+        </a>
+      </div>
+      <div class="hero-form" id="offer">
+        <LeadForm heading="Get a no-obligation offer" />
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats">
+    <div class="container stats-grid">
+      {
+        stats.map((s) => (
+          <div class="stat">
+            <span class="stat-value">{s.value}</span>
+            <span class="stat-label">{s.label}</span>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section" id="how">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">How it works</p>
+        <h2>Three steps, and you're in control the whole way.</h2>
+      </div>
+      <ol class="steps">
+        {
+          steps.map((s, i) => (
+            <li class="step">
+              <span class="step-num">{String(i + 1).padStart(2, "0")}</span>
+              <h3>{s.title}</h3>
+              <p>{s.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- CONSTRUCTION / CONDITION -->
+  <section class="section section-tint">
+    <div class="container split">
+      <div class="split-media">
+        <Photo photo={photos.construction} class="ratio-4x5" />
+        <div class="media-badge">
+          <strong>In-house</strong>
+          <span>renovation crew</span>
+        </div>
+      </div>
+      <div>
+        <p class="eyebrow">{construction.eyebrow}</p>
+        <h2>{construction.heading}</h2>
+        <p class="lede">{construction.body}</p>
+        <p class="list-title">Houses we regularly buy</p>
+        <ul class="tick-list">{construction.situations.map((s) => <li>{s}</li>)}</ul>
+        <a href="/sell" class="btn btn-dark">Tell us about your house</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  {
+    projects.length > 0 && (
+      <section class="section">
+        <div class="container">
+          <div class="section-head row-head">
+            <div>
+              <p class="eyebrow">Recent purchases</p>
+              <h2>Some of the houses we've bought.</h2>
+            </div>
+            <a href="/sell" class="text-link">Sell yours →</a>
+          </div>
+          <div class="projects">
+            {projects.map((p) => (
+              <article class="project">
+                <Photo photo={{ src: p.photo, alt: `${p.summary}, ${p.town}`, todo: "Before/after photo" }} class="ratio-3x2" />
+                <div class="project-meta">
+                  <span class="tag">Bought {p.year}</span>
+                  <h3>{p.town}</h3>
+                  <p>{p.summary}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <!-- TESTIMONIALS -->
+  {
+    testimonials.length > 0 && (
+      <section class="section section-tint">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">From sellers</p>
+            <h2>What people say after closing.</h2>
+          </div>
+          <div class="quotes">
+            {testimonials.map((t) => (
+              <figure class="quote">
+                <blockquote>"{t.quote}"</blockquote>
+                <figcaption>
+                  {t.name}
+                  {t.town && <span>, {t.town}</span>}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="container faq-grid">
+      <div class="faq-aside">
+        <p class="eyebrow">Questions</p>
+        <h2>Straight answers.</h2>
+        <p>Don't see your question? Call or text and you'll talk to us directly, not a call center.</p>
+        <a href={tel} class="text-link">{business.phone} →</a>
+      </div>
+      <div class="faq-list">
+        {
+          faqs.map((f) => (
+            <details>
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- AREA + DEAL SENDERS -->
+  <section class="section section-dark">
+    <div class="container two-up">
+      <div>
+        <p class="eyebrow eyebrow-light">Where we buy</p>
+        <h2>{area.main} and surrounding towns.</h2>
+        <ul class="town-list">{area.towns.map((t) => <li>{t}</li>)}</ul>
+      </div>
+      <div class="deal-card">
+        <h3>{dealSenders.heading}</h3>
+        <p>{dealSenders.body}</p>
+        <a href="/sell" class="btn btn-primary">Submit a property</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final-cta">
+    <div class="container final-inner">
+      <h2>Thinking about selling? Let's talk it through.</h2>
+      <div class="final-actions">
+        <a href="/sell" class="btn btn-primary">Get an offer</a>
+        <a href={tel} class="btn btn-outline">{business.phone}</a>
+      </div>
+    </div>
+  </section>
+</Base>

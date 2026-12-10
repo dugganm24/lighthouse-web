@@ -1,0 +1,83 @@
+---
+import "@fontsource-variable/newsreader/opsz.css";
+import "@fontsource-variable/newsreader/opsz-italic.css";
+import "@fontsource-variable/public-sans";
+import "../styles/global.css";
+import Logo from "../components/Logo.astro";
+import { site, tel } from "../data/site";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { business, nav, area } = site;
+const { title, description = `${business.name} buys houses in ${area.main}. Any condition, no repairs, no commissions.` } = Astro.props;
+const fullTitle = title ? `${title} | ${business.name}` : `${business.name} | We buy houses in ${area.main}`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0e2236" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <div class="topbar">
+      <div class="container topbar-inner">
+        <span>Family-owned since {business.established} · Serving {area.main}</span>
+        <a href={tel}>Call or text {business.phone}</a>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <Logo />
+        <nav aria-label="Main">
+          {nav.map((l) => <a href={l.href}>{l.label}</a>)}
+        </nav>
+        <a href="/sell" class="btn btn-primary btn-sm">Get an offer</a>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <Logo light />
+          <p class="footer-blurb">
+            A local family business buying houses in {area.main}. Partnered with Duggan &amp; Sons Construction.
+          </p>
+        </div>
+        <div>
+          <h3>Contact</h3>
+          <p><a href={tel}>{business.phone}</a><br /><a href={`mailto:${business.email}`}>{business.email}</a><br />{business.address}</p>
+        </div>
+        <div>
+          <h3>Company</h3>
+          <p><a href="/about">About us</a><br /><a href="/sell">Sell your house</a><br /><a href="/sell">Submit a deal</a></p>
+        </div>
+        <div>
+          <h3>Where we buy</h3>
+          <p>{area.towns.join(", ")} and nearby</p>
+        </div>
+      </div>
+      <div class="container footer-legal">
+        <span>© {new Date().getFullYear()} {business.name}. All rights reserved.</span>
+        {business.license && <span>{business.license}</span>}
+        <a href="/privacy">Privacy policy</a>
+      </div>
+    </footer>
+
+    <div class="mobile-bar">
+      <a href={tel} class="btn btn-outline-light">Call</a>
+      <a href="/sell" class="btn btn-primary">Get an offer</a>
+    </div>
+  </body>
+</html>

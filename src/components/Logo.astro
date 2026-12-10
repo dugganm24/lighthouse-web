@@ -1,0 +1,22 @@
+---
+import { site } from "../data/site";
+interface Props {
+  light?: boolean;
+}
+const { light = false } = Astro.props;
+---
+
+<a href="/" class:list={["logo", { "logo-light": light }]} aria-label={`${site.business.name} home`}>
+  <svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true">
+    <path d="M23 13 38 7v12z" fill="#f2b705" opacity=".55" />
+    <path d="M16 12h8v4h-8z" fill="#f2b705" />
+    <path d="M15 11l5-4 5 4z" fill="currentColor" />
+    <path d="M15.5 17h9l1.6 18h-12.2z" fill="currentColor" />
+    <path d="M14.8 23h10.4l.3 3H14.5z" fill="#f2b705" />
+    <path d="M10 35h20v2H10z" fill="currentColor" />
+  </svg>
+  <span class="logo-text">
+    <span class="logo-name">Lighthouse</span>
+    <span class="logo-sub">Realty</span>
+  </span>
+</a>

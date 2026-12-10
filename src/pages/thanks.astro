@@ -1,0 +1,15 @@
+---
+import Base from "../layouts/Base.astro";
+import { site, tel } from "../data/site";
+---
+
+<Base title="Thank You">
+  <section class="page-hero page-hero-tall">
+    <div class="container">
+      <p class="eyebrow eyebrow-light">Received</p>
+      <h1>Thanks, we've got your details.</h1>
+      <p class="hero-body">We'll look it over and reach out soon. If it's urgent, call or text <a href={tel}>{site.business.phone}</a>.</p>
+      <a href="/" class="btn btn-primary">Back to home</a>
+    </div>
+  </section>
+</Base>

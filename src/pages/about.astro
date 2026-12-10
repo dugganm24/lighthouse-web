@@ -1,0 +1,38 @@
+---
+import Base from "../layouts/Base.astro";
+import Photo from "../components/Photo.astro";
+import { site, tel } from "../data/site";
+const { about, photos, business, stats } = site;
+---
+
+<Base title="About Us">
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow eyebrow-light">About us</p>
+      <h1>{about.heading}</h1>
+      <p class="hero-body">{about.intro}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div class="split-media">
+        <Photo photo={photos.owner} class="ratio-4x5" />
+      </div>
+      <div class="prose">
+        {about.paragraphs.map((p) => <p>{p}</p>)}
+        <p class="signature">{business.owner}</p>
+        <div class="final-actions">
+          <a href="/sell" class="btn btn-primary">Get an offer</a>
+          <a href={tel} class="btn btn-outline">{business.phone}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="container stats-grid">
+      {stats.map((s) => <div class="stat"><span class="stat-value">{s.value}</span><span class="stat-label">{s.label}</span></div>)}
+    </div>
+  </section>
+</Base>
