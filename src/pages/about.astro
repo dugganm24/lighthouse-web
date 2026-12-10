@@ -5,10 +5,10 @@ import { site, tel } from "../data/site";
 const { about, photos, business, stats } = site;
 ---
 
-<Base title="About Us">
+<Base title="About Chris">
   <section class="page-hero">
     <div class="container">
-      <p class="eyebrow eyebrow-light">About us</p>
+      <p class="eyebrow eyebrow-light">About Chris</p>
       <h1>{about.heading}</h1>
       <p class="hero-body">{about.intro}</p>
     </div>
@@ -23,7 +23,7 @@ const { about, photos, business, stats } = site;
         {about.paragraphs.map((p) => <p>{p}</p>)}
         <p class="signature">{business.owner}</p>
         <div class="final-actions">
-          <a href="/sell" class="btn btn-primary">Get an offer</a>
+          <a href="/contact" class="btn btn-primary">Send a message</a>
           <a href={tel} class="btn btn-outline">{business.phone}</a>
         </div>
       </div>

@@ -1,4 +1,4 @@
-# Lighthouse Realty website
+# Lighthouse Real Estate Solutions website
 
 Static site built with [Astro](https://astro.build). Output is plain HTML/CSS in `dist/`.
 
