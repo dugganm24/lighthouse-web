@@ -1,4 +1,4 @@
 import { defineConfig } from "astro/config";
 
-// TODO: set to the real domain before deploying
-export default defineConfig({ site: "https://example.com" });
+// TODO confirm this is the website domain before deploying
+export default defineConfig({ site: "https://lighthouseres.net" });

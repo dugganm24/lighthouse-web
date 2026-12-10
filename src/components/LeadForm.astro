@@ -14,7 +14,7 @@ const redirect = new URL("/thanks", Astro.url).href;
 <form class="lead-form" action="https://api.web3forms.com/submit" method="POST">
   {heading && <h2 class="form-heading">{heading}</h2>}
   <input type="hidden" name="access_key" value={site.web3formsKey} />
-  <input type="hidden" name="subject" value="New property lead from the website" />
+  <input type="hidden" name="subject" value="New message from the Lighthouse website" />
   <input type="hidden" name="from_name" value={`${site.business.name} website`} />
   <input type="hidden" name="redirect" value={redirect} />
   <!-- honeypot: bots fill it, humans never see it -->
@@ -34,19 +34,19 @@ const redirect = new URL("/thanks", Astro.url).href;
     <select name="relationship" required>
       <option>Yes, I own it</option>
       <option>Family member or heir</option>
-      <option>I'm an agent</option>
-      <option>I'm a wholesaler</option>
+      <option>I'm an agent or investor</option>
       <option>Other</option>
     </select>
   </label>
   <label class="field">
-    <span>Anything we should know? <em>Optional</em></span>
-    <textarea name="notes" rows="3" placeholder="Condition, timing, asking price"></textarea>
+    <span>Anything else? <em>Optional</em></span>
+    <textarea name="notes" rows="3" placeholder="Condition, timing, questions you have"></textarea>
   </label>
 
   <button type="submit" class="btn btn-primary btn-block">
-    Get my offer
+    Send message
     <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
   </button>
-  <p class="form-note">No obligation. We only use this to contact you about your property.</p>
+  <!-- TODO have the attorney review this consent line before texting anyone who submits the form -->
+  <p class="form-note">No obligation. By sending, you agree that Chris may contact you by phone, text or email about your property. Your information is never shared.</p>
 </form>
