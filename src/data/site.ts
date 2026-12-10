@@ -28,7 +28,6 @@ export const site = {
 
   nav: [
     { href: "/#how", label: "How it works" },
-    { href: "/#options", label: "Behind on payments?" },
     { href: "/#faq", label: "Questions" },
     { href: "/about", label: "About Chris" },
   ],
@@ -64,7 +63,7 @@ export const site = {
 
   steps: [
     { title: "Reach out", body: "Call, text, or send a message. An address and a little about the house is plenty to start." },
-    { title: "Walk through it together", body: "I come out, look at the house with you, and answer your questions. No pressure." },
+    { title: "Walk through it together", body: "I come out, look at the house with you, and answer your questions." },
     { title: "Decide on your terms", body: "If it makes sense, you get a written offer. You pick the closing date, and an attorney handles the closing." },
   ],
 
@@ -83,17 +82,17 @@ export const site = {
     ],
   },
 
-  // Pre-foreclosure section. Keep it calm and genuinely useful.
+  // Friendly "before you decide" section, for everyone.
   options: {
-    eyebrow: "Behind on payments?",
-    heading: "You have more options than you might think.",
-    intro: "Falling behind on a mortgage is stressful, and it happens to a lot of good people. If you can keep your home, that's usually the best outcome. A few things worth knowing:",
+    eyebrow: "Before you decide",
+    heading: "Not sure if selling is the right move?",
+    intro: "Selling a house is a big decision. I'm happy to walk through it with you and give you an honest take, even if you don't end up selling to me.",
     items: [
-      { title: "Call your lender early", body: "Lenders often have options like repayment plans, forbearance or a loan modification, and they're easier to get before things go too far." },
-      { title: "Free help is available", body: "HUD-approved housing counselors help homeowners for free and can walk you through your options. TODO add link to HUD counselor search." },
-      { title: "Selling can protect your equity", body: "If keeping the house isn't realistic, selling before a foreclosure can let you keep your equity and your credit in better shape." },
+      { title: "A builder's eye on the house", body: "I'll walk through it with you and tell you what the repairs would really cost, so you're working with real numbers." },
+      { title: "All your options on the table", body: "Sell as-is, fix it up and list it, or hold onto it. We'll talk through what makes sense for you." },
+      { title: "No obligation", body: "If another option makes more sense, I'll tell you. Talking it through doesn't commit you to anything." },
     ],
-    outro: "If you want to talk it through, I'm happy to, with no obligation. Sometimes the answer is that you shouldn't sell, and I'll tell you that.",
+    outro: "Have questions about your house? Call or text me anytime.",
   },
 
   // Chris's own builds and job sites (not seller houses without written permission).
@@ -113,6 +112,7 @@ export const site = {
     { q: "Who handles the closing?", a: "A real estate attorney handles every closing, so the paperwork is done properly and your interests are protected." },
     { q: "Who actually buys the house?", a: "TODO confirm wording with attorney. Most of the time we buy and renovate the house ourselves. If a house isn't a fit for us, we may bring in another investor, and we'll tell you up front." },
     { q: "Do I need to clean it out or make repairs?", a: "No. Take what you want and leave the rest." },
+    { q: "What if I'm behind on my mortgage?", a: "If you can keep your home, that's usually the best outcome, so talk to your lender early. They often have options like a repayment plan or loan modification, and HUD-approved housing counselors can help you sort through them for free. If selling turns out to be the better choice, I'm happy to talk it through. TODO add link to HUD counselor search." },
     { q: "What if I'm not sure I want to sell?", a: "That's fine. Talking it through doesn't commit you to anything, and if another option makes more sense for you, I'll say so." },
   ],
 
